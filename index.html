@@ -1327,7 +1327,7 @@ function cardHTML(item, n){
   if (p.empty) return `<div class="card empty"><div><div class="mono">+ Caso ${String(n).padStart(2,"0")}</div>
     <p style="margin:10px 0 0;color:var(--mute);font-size:14px">Agrega un proyecto en PROJECTS</p></div></div>`;
   return `<div class="card" data-proj="${P.indexOf(p)}">
-    <div class="media">${(p.cover || p.img) ? `<img class="shot" src="${p.cover || p.img}" alt="" loading="lazy" draggable="false">` : `<div class="fill" style="${fillCSS(p.hue)}"></div>`}${p.yt && !p.cover ? `<img class="shot" src="${ytThumb(p.yt)}" alt="" loading="lazy" draggable="false" onload="${ytFix}" onerror="this.remove()">` : ""}${p.motif && !p.cover ? `<div class="motif" style="${MOTIF[p.motif]}"></div>` : ""}</div>
+    <div class="media">${(p.cover || p.img) ? `<img class="shot" src="${p.cover || p.img}" alt="" decoding="async" draggable="false">` : `<div class="fill" style="${fillCSS(p.hue)}"></div>`}${p.yt && !p.cover ? `<img class="shot" src="${ytThumb(p.yt)}" alt="" decoding="async" draggable="false" onload="${ytFix}" onerror="this.remove()">` : ""}${p.motif && !p.cover ? `<div class="motif" style="${MOTIF[p.motif]}"></div>` : ""}</div>
     <span class="big">${String(P.indexOf(p)+1).padStart(2,"0")}</span>
     ${p.video || p.yt ? `<span class="play" aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M0 0l14 8-14 8z" fill="#fff"/></svg></span>` : ""}
     ${p.award ? `<span class="badge">★ ${esc(p.award)}</span>` : ""}
@@ -1367,7 +1367,7 @@ function cardHTML(item, n){
       const stagger = mod(ci, 2) ? CH*0.42 : 0;
       const x = ci*CW + ox, y = ri*CH + oy + stagger;
       const idx = mod(ci, COLS) + mod(ri, ROWS)*COLS;
-      const node = pool[k++];
+      const node = pool[mod(ci, cols)*rows + mod(ri, rows)]; k++;
       if (force || node.dataset.idx !== String(idx)) {
         node.dataset.idx = idx;
         node.innerHTML = cardHTML(PATTERN[idx], idx+1);
