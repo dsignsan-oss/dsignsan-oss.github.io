@@ -822,6 +822,7 @@ const YT_FRAMES = {
 };
 // Portadas nuevas de la galería (3:4) y fotogramas horizontales para la ventana del proyecto
 const COVER = {
+  alpina:"assets/f3ca8fc317.jpg",
   milfuturos:"assets/781bef57b2.jpg",
   racha:"assets/e1244a38e7.jpg",
   navidad:"assets/436b10327a.jpg",
@@ -832,6 +833,7 @@ const COVER = {
   millon:"assets/e3013ae796.jpg"
 };
 const STILL = {
+  alpina:"assets/716fc374fa.jpg",
   milfuturos:"assets/aa6cd58dd1.jpg",
   racha:"assets/287da03f57.jpg",
   navidad:"assets/9c9b15b482.jpg",
@@ -862,6 +864,7 @@ const CONFIG = {
 // rol de Mauro en los proyectos de god.ai studio
 const ROLE_GODAI = "Dirección creativa y producción integral con IA: guion y brief, imágenes, video, voces, edición y postproducción";
 const PROJECTS = [
+  { title:"Alpina · Navidad", cover:COVER.alpina, still:STILL.alpina, client:"Alpina · Colombia", agency:"Buentipo", country:"CO", studio:true, role:"AI Creative Supervisor · Productor · Director de arte", credits:[["Dirección","El Feo Revollo"],["Postproducción","Javier Cabrera Hurtado · postproducción, animación y color"],["Operador","Alejandro Torrico"],["Sonido","Suena Polenta · Matías Berdiales, Fede Amaya y Diego Cabrera (música y diseño sonoro)"]], year:"2026", tag:"Comercial TV", yt:"sohKKju506U", desc:"Comercial de Navidad para Alpina Colombia: «Disfrutemos la magia de encontrarnos». Personajes y mundo creados con IA, producidos en god.ai studio.", hue:[25,40,350] },
   { title:"Vuelve la Racha", cover:COVER.racha, still:STILL.racha, client:"Banco Integral · Guatemala", country:"GT", studio:true, role:ROLE_GODAI, year:"2026", tag:"Campaña", yt:"q6jCbPQdLcc", hue:[25,45,190] },
   { title:"Mil Futuros", cover:COVER.milfuturos, still:STILL.milfuturos, client:"god.ai studio · Guatemala", country:"GT", studio:true, role:ROLE_GODAI, year:"2026", tag:"Campaña", yt:"szxdPzcfgaI", hue:[190,210,20] },
   { title:"Comparini Compara", country:"CL", cover:COVER.compara, still:STILL.compara, award:"Effie Plata", awards:"Effie Chile 2026 · Plata · Éxito Sostenido", awardUrl:"https://effie.cl/ganadores-effie/comparini-compara/", client:"Compara · Chile", agency:"Raya Chile", studio:true, role:ROLE_GODAI, year:"2025", tag:"130 comerciales · 1 campaña", motif:"split", yt:"pdjXRojuLqE", desc:"130 comerciales hechos con IA para una sola campaña de un mismo cliente, Compara. Creatividad de Raya Chile, dirección de arte y producción IA por god.ai studio.", hue:[200,30,320] },
@@ -1449,7 +1452,7 @@ function openLB(i){
   const p = PROJECTS[i];
   $("#lbTag").textContent = p.year ? `${p.tag} · ${p.year}` : p.tag;
   $("#lbTitle").textContent = p.sub ? `${p.title} · ${p.sub}` : p.title;
-  const rows = [["Cliente", p.client], p.role && ["Rol", p.role], p.agency && ["Agencia", p.agency], p.country && COUNTRY[p.country] && ["País", COUNTRY[p.country].n], p.studio && ["Estudio", "god.ai studio (parte del equipo)"], (p.awards || p.award) && ["Reconocimiento", p.awards || p.award], p.note && ["Nota", p.note]].filter(Boolean);
+  const rows = [["Cliente", p.client], p.role && ["Rol", p.role], p.agency && ["Agencia", p.agency], p.country && COUNTRY[p.country] && ["País", COUNTRY[p.country].n], p.studio && ["Estudio", "god.ai studio (parte del equipo)"], ...(p.credits || []), (p.awards || p.award) && ["Reconocimiento", p.awards || p.award], p.note && ["Nota", p.note]].filter(Boolean);
   $("#lbMeta").innerHTML = rows.map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")
     + (p.desc ? `<dt>Proyecto</dt><dd>${esc(p.desc)}</dd>` : "");
   if (p.awardUrl) $("#lbMeta").innerHTML += `<dt>Premio</dt><dd><a href="${p.awardUrl}" target="_blank" rel="noopener">Ver en Effie Chile ↗</a></dd>`;
