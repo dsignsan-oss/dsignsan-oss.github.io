@@ -447,8 +447,12 @@ footer{border-top:1px solid var(--line);padding-block:clamp(56px,8vw,110px) calc
 .foot-row nav a{display:inline-flex;align-items:center;min-height:40px;margin-block:-11px}
 
 /* cursor */
-.cursor{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #0008;pointer-events:none;z-index:60;transform:translate(-50%,-50%);transition:width .25s,height .25s;display:none}
-.cursor.big{width:64px;height:64px;background:#ffffff14;box-shadow:inset 0 0 0 1.5px #fff,0 0 0 1px #0006}
+.cursor{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#fff;pointer-events:none;z-index:60;transform:translate(-50%,-50%);transition:width .25s,height .25s;display:none}
+.cursor.big{width:64px;height:64px}
+/* efecto de inversión de color, pero calculado solo dentro del círculo (antes obligaba a recomponer toda la página) */
+@supports ((backdrop-filter:invert(1)) or (-webkit-backdrop-filter:invert(1))){
+  .cursor{background:transparent;backdrop-filter:invert(1);-webkit-backdrop-filter:invert(1)}
+}
 @media (hover:hover) and (pointer:fine){.cursor{display:block}}
 
 
