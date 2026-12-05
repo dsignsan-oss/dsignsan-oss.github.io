@@ -537,6 +537,11 @@ footer{border-top:1px solid var(--line);padding-block:clamp(56px,8vw,110px) calc
 .soon-note b{font-size:clamp(17px,1.6vw,20px);font-weight:600;letter-spacing:-.02em}
 .soon-note p{margin:0;color:#cfcddb;font-size:15px;max-width:60ch}
 .soon-note .copy{text-decoration:none;margin-top:4px}
+
+/* servicios: frase directa en lugar de título grande */
+.lead-title{margin:0;max-width:17ch;font-family:var(--f-display);font-weight:600;font-size:clamp(36px,5.6vw,92px);line-height:.98;letter-spacing:-.05em;text-wrap:balance}
+.lead-title .goth{font-weight:700;letter-spacing:0}
+.sec-head .lead-sub{max-width:26ch;font-size:clamp(17px,1.5vw,21px);line-height:1.35;color:#cfcddb}
 /* responsive pass */
 @media (min-width:821px) and (max-width:1440px){.stage .layer{padding-bottom:88px}}
 @media (max-width:380px){
@@ -583,7 +588,7 @@ img,video{max-width:100%}
 <header class="top">
   <a class="brand" href="#inicio">Mauro<span>Sanjinés</span></a>
   <nav class="navline" aria-label="Principal">
-    <a href="#trabajo">Trabajo</a><a href="#servicios">Experiencia</a><a href="#mentorias">Mentorías</a><a href="#contacto">Contacto</a>
+    <a href="#trabajo">Trabajo</a><a href="#servicios">Servicios</a><a href="#mentorias">Mentorías</a><a href="#contacto">Contacto</a>
   </nav>
   <div class="clockwrap" aria-label="Hora en Santa Cruz"><span class="clock" id="clock">--:--:--</span><span>BOT · SCZ</span></div>
 </header>
@@ -668,8 +673,8 @@ img,video{max-width:100%}
 
   <section id="servicios" class="wrap" aria-labelledby="t-serv">
     <div class="sec-head">
-      <h2 class="sec-title" id="t-serv" aria-label="Mi experiencia">Mi experienc<span class="iri goth">IA</span></h2>
-      <p>Soy productor creativo con IA. Trabajo con procesos escalables y con criterio.</p>
+      <h2 class="lead-title" id="t-serv">Me dedico a la producción creativa con <span class="iri goth">IA</span>.</h2>
+      <p class="lead-sub">Trabajo bajo procesos escalables y con criterio de base.</p>
     </div>
     <div class="services">
       <article class="svc"><span class="svc-ico" aria-hidden="true">◆</span><h3>Dirección creativa con IA</h3><p>Del brief a la idea, y de la idea a un sistema de producción que se sostiene.</p><div class="tags"><span>Concepto</span><span>Guion</span><span>Dirección de arte</span></div></article>
