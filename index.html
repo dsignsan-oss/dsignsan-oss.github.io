@@ -820,9 +820,10 @@ img,video{max-width:100%}
           <label class="only-group full"><span class="mono">Ciudad de la mentoría</span><input id="f-city" name="city" autocomplete="address-level2" placeholder="Santa Cruz de la Sierra"></label>
           <label class="full"><span class="mono" id="msgLabel">¿Qué quieres resolver?</span><textarea id="f-msg" name="msg" placeholder="Cuéntame en dos líneas tu proyecto o tu duda"></textarea></label>
         </div>
+        <input type="text" id="f-hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <p class="err" id="err" hidden></p>
         <div class="b-actions">
-          <button class="btn iri-bg" type="submit" data-via="mail">Enviar por email →</button>
+          <button class="btn iri-bg" type="submit" data-via="mail">Enviar mensaje →</button>
           <button class="btn" type="submit" data-via="wa">Escribir por WhatsApp ↗</button>
           <button class="btn" type="submit" data-via="ig">Escribir por Instagram ↗</button>
         </div>
@@ -1642,8 +1643,7 @@ lb.addEventListener("close", () => { $("#lbScreen").innerHTML = ""; });
       email ? `Mi email: ${email}` : ""
     ].filter(Boolean).join("\n");
     const subject = `${kind} — ${name}`;
-    const mailto = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
-    const s = $("#summary");
+        const s = $("#summary");
     const wa = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
     const live = !/claude|anthropic/.test(location.hostname) && location.protocol.startsWith("http");
     if (via === "wa" && live) window.open(wa, "_blank", "noopener");
@@ -1655,15 +1655,34 @@ lb.addEventListener("close", () => { $("#lbScreen").innerHTML = ""; });
       s.hidden = false; s.scrollIntoView({ behavior:"smooth", block:"nearest" });
       return;
     }
-    s.innerHTML = via === "mail"
-      ? `<span class="mono" style="color:var(--mint)">Tu mensaje está listo</span>
-         <p>Se abrirá tu correo con el mensaje escrito. Si no se abre, cópialo y envíalo a <strong>${esc(CONFIG.email)}</strong>.</p>
-         <div class="b-row"><a class="btn" href="${mailto}">Abrir mi correo →</a><button class="copy mono" type="button" data-copy="${esc(msg)}">Copiar mensaje</button></div>`
-      : `<span class="mono" style="color:var(--mint)">Tu mensaje está listo</span>
+    if (via === "mail") {
+      const btn = form.querySelector('[data-via="mail"]'), lbl = btn.textContent;
+      btn.disabled = true; btn.textContent = "Enviando…";
+      const fallback = () => {
+        s.innerHTML = `<span class="mono" style="color:var(--gold)">No se pudo enviar desde aquí</span>
+          <p>Copia tu mensaje y envíalo a <strong>${esc(CONFIG.email)}</strong>, o escríbeme por WhatsApp.</p>
+          <div class="b-row"><button class="copy mono" type="button" data-copy="${esc(msg)}">Copiar mensaje</button><a class="btn" href="${wa}" target="_blank" rel="noopener">WhatsApp ↗</a></div>`;
+        s.hidden = false; s.scrollIntoView({ behavior:"smooth", block:"nearest" });
+      };
+      fetch("https://formsubmit.co/ajax/" + CONFIG.email, {
+        method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ _subject: subject, _replyto: email, _template: "table", _captcha: "false",
+          Nombre: name, Email: email, Tipo: kind, "Áreas": areas.join(", "), Mensaje: $("#f-msg").value.trim() || "—",
+          ...(group ? { Equipo: `${company}, ${people} personas${city ? ", " + city : ""}` } : {}),
+          _honey: ($("#f-hp") || {}).value || "" })
+      }).then(r => r.json()).then(d => {
+        if (!(d && (d.success === true || d.success === "true"))) throw 0;
+        s.innerHTML = `<span class="mono" style="color:var(--mint)">Mensaje enviado ✓</span>
+          <p>Gracias, ${esc(name)}. Te respondo a <strong>${esc(email)}</strong> para coordinar la evaluación y los horarios.</p>`;
+        s.hidden = false; form.querySelector("#f-msg").value = "";
+        s.scrollIntoView({ behavior:"smooth", block:"nearest" });
+      }).catch(fallback).finally(() => { btn.disabled = false; btn.textContent = lbl; });
+      return;
+    }
+    s.innerHTML = `<span class="mono" style="color:var(--mint)">Tu mensaje está listo</span>
          <p>Copié tu mensaje: pégalo en el chat de Instagram que se abre. Si no se copió, usa el botón.</p>
          <div class="b-row"><button class="copy mono" type="button" data-copy="${esc(msg)}">Copiar mensaje</button><a class="btn" href="https://ig.me/m/maursan____iadsign" target="_blank" rel="noopener">Abrir Instagram ↗</a></div>`;
     s.hidden = false;
-    if (via === "mail" && !/claude|anthropic/.test(location.hostname)) location.href = mailto;
     s.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block:"nearest" });
   });
 })();
