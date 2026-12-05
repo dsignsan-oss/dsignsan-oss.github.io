@@ -561,6 +561,21 @@ footer{border-top:1px solid var(--line);padding-block:clamp(56px,8vw,110px) calc
 .navline a.hl::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .navline a.hl::after{display:none}
 .navline a.hl:hover{background:#fff;color:#000}
+
+/* grupal: solo aviso + WhatsApp */
+.mflow.grp .steps,.mflow.grp #bookForm>:not(.soon-note){display:none}
+.mflow.grp #bookForm{display:block}
+/* menú flotante */
+.floatnav{position:fixed;z-index:65;top:calc(10px + env(safe-area-inset-top,0px));left:50%;display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;background:#0b0b10e0;border:1px solid #ffffff26;box-shadow:0 12px 36px -14px #000;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transform:translate(-50%,-160%);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s;white-space:nowrap;max-width:calc(100vw - 24px)}
+.floatnav.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.floatnav a{color:var(--bone);text-decoration:none;font-size:13.5px;font-weight:600;padding:9px 14px;border-radius:999px;transition:background .2s,color .2s}
+.floatnav a:hover{background:#ffffff14}
+.floatnav .fn-home{display:inline-flex;align-items:center;gap:8px;padding-left:8px;margin-right:4px}
+.floatnav .fn-up{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#07070a;background:var(--iri);background-size:300% 100%;animation:iri 6s linear infinite}
+.floatnav a.hl{border:1px solid var(--mint);color:var(--mint);display:inline-flex;align-items:center;gap:7px}
+.floatnav a.hl::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px var(--mint)}
+.floatnav a.hl:hover{background:var(--mint);color:#07070a}
+@media (max-width:640px){.floatnav .fn-name,.floatnav a.hl{display:none}.floatnav a{font-size:13px;padding:9px 11px}.floatnav .fn-home{padding-left:5px;margin-right:0}}
 /* responsive pass */
 
 @media (max-width:380px){
@@ -746,7 +761,7 @@ img,video{max-width:100%}
         <h3>Grupal <span class="goth iri">5–10</span></h3>
         <p>Una mentoría presencial para tu equipo. Evalúo con el responsable lo que el equipo necesita y enseño exactamente eso, produciendo en vivo con ellos.</p>
         <div class="tags"><span>Presencial</span><span>5 a 10 personas</span><span>En vivo</span></div>
-        <span class="pick mono" aria-hidden="true"><i>Consultar o pre-reservar ↓</i><em>Elegida ✓</em></span>
+        <span class="pick mono" aria-hidden="true"><i>Consultar ↓</i><em>Elegida ✓</em></span>
       </label>
     </div>
     <p class="modes-hint mono" id="modesHint">Elige una modalidad para ver cómo funciona y escribirme</p>
@@ -763,7 +778,7 @@ img,video{max-width:100%}
     <form class="mentor" id="bookForm" novalidate>
       <div class="soon-note only-group">
         <b>Las mentorías grupales abren desde marzo de 2027.</b>
-        <p>Si te interesa para tu equipo, ya puedes consultarme o pre-reservar una fecha para el próximo año. Te aviso apenas abra la agenda.</p>
+        <p>Si te interesa para tu equipo, escríbeme por WhatsApp y te aviso apenas abra la agenda.</p>
         <a class="copy mono" href="https://wa.me/59165070611?text=Hola%20Mauro%2C%20me%20interesa%20una%20mentor%C3%ADa%20grupal%20para%20mi%20equipo%20(desde%20marzo%202027).%20%C2%BFMe%20cuentas%20m%C3%A1s%3F" target="_blank" rel="noopener">Consultar por WhatsApp ↗</a>
       </div>
       <fieldset class="offers" style="border:0;padding:0;margin:0">
@@ -819,6 +834,7 @@ img,video{max-width:100%}
   </section>
 </main>
 
+<nav class="floatnav" id="floatnav" aria-label="Navegación rápida"><a class="fn-home" href="#inicio" aria-label="Volver al inicio"><span class="fn-up" aria-hidden="true">↑</span><span class="fn-name">Mauro Sanjinés</span></a><a href="#trabajo">Trabajo</a><a href="#servicios">Servicios</a><a class="hl" href="#mentorias">Mentorías</a><a href="#contacto">Contacto</a></nav>
 <a class="fab" id="fab" href="#mentorias" aria-label="Ir a Mentorías">Mentorías <span aria-hidden="true">↓</span></a>
 <footer class="wrap" id="contacto">
   <p class="bye">Hable<span class="iri goth">mos</span></p>
@@ -965,7 +981,7 @@ const LOGO_PATHS = {
 };
 // Logos de clientes en PNG blanco con fondo transparente (los originales están en la carpeta logos/)
 // alto óptico de cada logo (px): equilibra peso visual según proporción y superficie
-const LOGO_H = {"coca-cola": 35, "pepsico": 33, "pepsi": 59, "chevrolet": 36, "toyota": 50, "arcor": 38, "claro": 41, "tigo": 55, "alpina": 51, "rizla": 26, "banco-bisa": 38, "tiendas-efe": 47, "compara": 30, "viva": 30, "grupo-mutual": 30, "atlantic-city": 28, "raizant": 25};
+const LOGO_H = {"coca-cola": 35, "pepsico": 33, "pepsi": 59, "chevrolet": 36, "toyota": 50, "arcor": 38, "claro": 41, "tigo": 55, "alpina": 51, "rizla": 26, "tiendas-efe": 47, "compara": 30, "viva": 30, "grupo-mutual": 30, "atlantic-city": 28, "raizant": 25};
 const LOGO_IMG = {
   "grupo-mutual":"assets/dcb1d1bbb3.png",
   "atlantic-city":"assets/957f28bad7.png",
@@ -980,7 +996,6 @@ const LOGO_IMG = {
   "tigo":"assets/b1701dfd51.png",
   "alpina":"assets/23471f0fb1.png",
   "rizla":"assets/d1e3e1c645.png",
-  "banco-bisa":"assets/21d5c6a3fa.png",
   "tiendas-efe":"assets/8944de38c4.png",
   "compara":"assets/308005ae80.png",
   "viva":"assets/f4e96e722e.png"
@@ -991,7 +1006,7 @@ const CLIENTS_INTL = [
   { name:"Claro", slug:"claro" }, { name:"Tigo", slug:"tigo" }, { name:"Alpina", slug:"alpina" }, { name:"Rizla", slug:"rizla" }
 ];
 const CLIENTS_LOCAL = [
-  { name:"Banco BISA", slug:"banco-bisa" }, { name:"Tiendas EFE", slug:"tiendas-efe" }, { name:"Compara", slug:"compara" },
+  { name:"Tiendas EFE", slug:"tiendas-efe" }, { name:"Compara", slug:"compara" },
   { name:"VIVA", slug:"viva" }, { name:"Grupo Mutual", slug:"grupo-mutual" },
   { name:"Atlantic City", slug:"atlantic-city" }, { name:"Raizant", slug:"raizant" }
 ];
@@ -1544,6 +1559,7 @@ lb.addEventListener("close", () => { $("#lbScreen").innerHTML = ""; });
 /* ---------- Agenda de mentorías ---------- */
 (function(){
   const daysEl = $("#days"), slotsEl = $("#slots"), form = $("#bookForm");
+  const mflow = $("#mflow");
   const COPY = {
     individual:{ step1:"Conversamos sobre tu proyecto, tu nivel y lo que quieres lograr.", evalT:"Primero, la evaluación",
       evalP:"Me escribes, conversamos sobre tu proyecto y tu nivel, calculo el tiempo de la mentoría y te paso la propuesta.",
@@ -1556,10 +1572,10 @@ lb.addEventListener("close", () => { $("#lbScreen").innerHTML = ""; });
   function applyMode(){
     const m = getMode(), c = COPY[m];
     form.classList.toggle("group", m === "grupal");
+    mflow.classList.toggle("grp", m === "grupal"); // grupal: solo el aviso con WhatsApp, sin pasos ni formulario
     $("#step1").textContent = c.step1; $("#evalTitle").textContent = c.evalT; $("#evalText").textContent = c.evalP;
     $("#msgLabel").textContent = c.msg; $("#f-msg").placeholder = c.ph;
   }
-  const mflow = $("#mflow");
   function openFlow(){
     if (mflow.classList.contains("open")) return;
     mflow.classList.add("open"); mflow.inert = false; mflow._openedAt = performance.now(); $("#modesHint").hidden = true;
@@ -1687,6 +1703,12 @@ document.querySelectorAll(".svc").forEach(c => {
   const upd = () => { const show = seen.get(hero) === false && !seen.get(ment) && !seen.get(foot); fab.classList.toggle("show", show); };
   const io = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target, e.isIntersecting)); upd(); });
   [hero, ment, foot].forEach(el => el && io.observe(el));
+})();
+
+/* menú flotante: aparece al dejar la portada */
+(function(){
+  const fn = $("#floatnav"), hero = document.querySelector(".stage"); if (!fn || !hero) return;
+  new IntersectionObserver(([e]) => fn.classList.toggle("show", !e.isIntersecting), { threshold: .05 }).observe(hero);
 })();
 </script>
 </body>
