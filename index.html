@@ -527,6 +527,13 @@ footer{border-top:1px solid var(--line);padding-block:clamp(56px,8vw,110px) calc
 .fab::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}
 .fab.show{opacity:1;transform:none;pointer-events:auto}
 @media (min-width:821px){.fab{display:none}}
+
+/* grupal: próximamente */
+.mode .soon{justify-self:start;background:var(--gold);color:#1b1306;padding:5px 9px;border-radius:4px;font-size:10.5px;letter-spacing:.06em;transform:rotate(-1.5deg)}
+.soon-note{grid-column:1/-1;display:grid;gap:8px;justify-items:start;padding:18px 20px;border:1px solid #ffd28a66;border-radius:14px;background:#ffd28a12}
+.soon-note b{font-size:clamp(17px,1.6vw,20px);font-weight:600;letter-spacing:-.02em}
+.soon-note p{margin:0;color:#cfcddb;font-size:15px;max-width:60ch}
+.soon-note .copy{text-decoration:none;margin-top:4px}
 /* responsive pass */
 @media (min-width:821px) and (max-width:1440px){.stage .layer{padding-bottom:88px}}
 @media (max-width:380px){
@@ -600,7 +607,7 @@ img,video{max-width:100%}
   <p>Trabajé para marcas como The Coca-Cola Company, PepsiCo, CBN, CCU Bolivia, Samsung, LG, Huawei, Unilever, Kimberly-Clark, Nestlé, Sofía, BNB, Banco Fassil, Santa Cruz Vida y Salud y Nacional Seguros, entre otras. Mi trabajo fue reconocido en El Ojo de Iberoamérica, FePI, Effie Awards, PHNX y Locoto Publicitario, y publicado en Lürzer's Archive y Best Ads.</p>
   <p>Los últimos 4 años los dediqué a la inteligencia artificial generativa: imagen, video, audio, voces y animación aplicados a producción real para marcas. Solo para Comparini Compara (Chile) produjimos 130 comerciales con IA en una sola campaña para el mismo cliente, y di charlas sobre producción con IA a nivel nacional e internacional.</p>
   <p>Soy licenciado en Diseño Gráfico y Comunicación Visual, con especializaciones en Planning Estratégico, Dirección de Arte y Creatividad, y Retoque Fotográfico Publicitario en la Escuela de Creativos.</p>
-  <p>Hoy soy Senior Creative Supervisor en IA en god.ai studio. También doy mentorías individuales y grupales.</p>
+  <p>Hoy soy Senior Creative Supervisor en IA en god.ai studio. También doy mentorías individuales, y desde marzo de 2027, grupales para equipos.</p>
   <div class="facts">
     <div><span class="mono">Base</span><b>Santa Cruz de la Sierra, Bolivia</b></div>
     <div><span class="mono">Hoy</span><b>Senior Creative Supervisor IA · god.ai studio</b></div>
@@ -707,11 +714,12 @@ img,video{max-width:100%}
         <span class="pick mono" aria-hidden="true"><i>Elegir ↓</i><em>Elegida ✓</em></span>
       </label>
       <label class="mode"><input type="radio" name="mode" id="mode-grupal" value="grupal">
+        <span class="soon mono">Próximamente · desde marzo 2027</span>
         <span class="mono">Para empresas, agencias y equipos</span>
         <h3>Grupal <span class="goth iri">in situ</span></h3>
         <p>Una mentoría presencial para tu equipo. Evalúo con el responsable lo que el equipo necesita y enseño exactamente eso, produciendo en vivo con ellos.</p>
         <div class="tags"><span>Presencial</span><span>5 a 10 personas</span><span>En vivo</span></div>
-        <span class="pick mono" aria-hidden="true"><i>Elegir ↓</i><em>Elegida ✓</em></span>
+        <span class="pick mono" aria-hidden="true"><i>Consultar o pre-reservar ↓</i><em>Elegida ✓</em></span>
       </label>
     </div>
     <p class="modes-hint mono" id="modesHint">Elige una modalidad para ver cómo funciona y escribirme</p>
@@ -726,6 +734,11 @@ img,video{max-width:100%}
     </ol>
 
     <form class="mentor" id="bookForm" novalidate>
+      <div class="soon-note only-group">
+        <b>Las mentorías grupales abren desde marzo de 2027.</b>
+        <p>Si te interesa para tu equipo, ya puedes consultarme o pre-reservar una fecha para el próximo año. Te aviso apenas abra la agenda.</p>
+        <a class="copy mono" href="https://wa.me/59165070611?text=Hola%20Mauro%2C%20me%20interesa%20una%20mentor%C3%ADa%20grupal%20para%20mi%20equipo%20(desde%20marzo%202027).%20%C2%BFMe%20cuentas%20m%C3%A1s%3F" target="_blank" rel="noopener">Consultar por WhatsApp ↗</a>
+      </div>
       <fieldset class="offers" style="border:0;padding:0;margin:0">
         <legend class="mono" style="margin-bottom:12px">1 · ¿Qué quieres trabajar?</legend>
         <div class="chips" role="group" aria-label="Áreas de la mentoría">
@@ -1508,8 +1521,8 @@ lb.addEventListener("close", () => { $("#lbScreen").innerHTML = ""; });
     individual:{ step1:"Conversamos sobre tu proyecto, tu nivel y lo que quieres lograr.", evalT:"Primero, la evaluación",
       evalP:"Me escribes, conversamos sobre tu proyecto y tu nivel, calculo el tiempo de la mentoría y te paso la propuesta.",
       msg:"¿Qué quieres resolver?", ph:"Cuéntame en dos líneas tu proyecto o tu duda" },
-    grupal:{ step1:"Me reúno con el responsable del equipo para entender qué necesitan producir.", evalT:"Primero, la evaluación con el responsable",
-      evalP:"Me escribe quien coordina al equipo. Definimos objetivos y herramientas, calculo el tiempo y te paso la propuesta para la sesión presencial.",
+    grupal:{ step1:"Me reúno con el responsable del equipo para entender qué necesitan producir.", evalT:"Pre-reserva para 2027",
+      evalP:"Me escribe quien coordina al equipo. Definimos objetivos, herramientas y una fecha tentativa desde marzo de 2027, y te paso la propuesta para la sesión presencial.",
       msg:"¿Qué necesita aprender el equipo?", ph:"Ej.: producir piezas de video para redes con IA, voces para spots…" }
   };
   const getMode = () => { const r = document.querySelector("input[name=mode]:checked"); return r ? r.value : "individual"; };
@@ -1569,7 +1582,7 @@ lb.addEventListener("close", () => { $("#lbScreen").innerHTML = ""; });
     const areas = [...document.querySelectorAll("input[name=area]:checked")].map(i => i.value);
     const group = getMode() === "grupal";
     const company = $("#f-company").value.trim(), people = +$("#f-people").value, city = $("#f-city").value.trim();
-    const kind = group ? "Mentoría grupal presencial" : "Mentoría individual 1:1 online";
+    const kind = group ? "Mentoría grupal presencial (pre-reserva, desde marzo 2027)" : "Mentoría individual 1:1 online";
     const problems = [];
     if (!areas.length) problems.push("elige al menos un área");
     if (!name) problems.push("escribe tu nombre");
