@@ -362,6 +362,8 @@ dialog#lb::backdrop{background:#05050acc;backdrop-filter:blur(10px);-webkit-back
 .price .p-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .price .p-num{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,3vw,42px);letter-spacing:-.04em;line-height:1;background:var(--iri);-webkit-background-clip:text;background-clip:text;color:transparent}
 .price .p-dur{color:var(--bone);font-size:15px;font-weight:600}
+.price.muted{opacity:.45}
+.price.muted .p-num{background:none;color:var(--bone);-webkit-text-fill-color:currentColor}
 .price .p-extra{color:#c3c0d0;font-size:13px}
 .price .p-note{color:#c3c0d0;font-size:13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .curswitch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
@@ -762,10 +764,10 @@ img,video{max-width:100%}
       <label class="mode"><input type="radio" name="mode" id="mode-individual" value="individual">
         <span class="mono">Para creativos y productores</span>
         <h3>Individual <span class="goth iri">1:1</span></h3>
-        <p>Evalúo qué necesitas, calculo el tiempo que hace falta y armo una o más sesiones personalizadas, dirigidas solo a lo que tú necesitas. Paso a paso, con desarrollo 100% en vivo.</p>
+        <p>Evalúo qué necesitas, calculo el tiempo que hace falta y armamos una sesión de producción 100% en vivo, directo al grano. Vemos paso a paso, te doy pautas y procesos claros, y te llevas la sesión grabada.</p>
         <div class="tags"><span>100% online</span><span>1 persona</span><span>En vivo</span></div>
         <div class="price">
-          <span class="mono">Sesiones desde</span>
+          <span class="mono">Sesión desde</span>
           <div class="p-row"><b class="p-num"><span class="cur-bob">Bs 400</span><span class="cur-usd">USD 35</span></b><span class="p-dur">2 horas mínimo</span></div>
           <small class="p-extra">¿Se extiende? Seguimos sin problema: <span class="cur-bob">Bs 200</span><span class="cur-usd">USD 20</span> por hora extra.</small>
           <small class="p-note">Diagnóstico gratis · <span class="curswitch" role="group" aria-label="Moneda"><button type="button" data-cur="bob">Bs</button><button type="button" data-cur="usd">USD</button></span></small>
@@ -778,6 +780,12 @@ img,video{max-width:100%}
         <h3>Grupal <span class="goth iri">5–10</span></h3>
         <p>Una mentoría presencial para tu equipo. Evalúo con el responsable lo que el equipo necesita y enseño exactamente eso, produciendo en vivo con ellos.</p>
         <div class="tags"><span>Presencial</span><span>5 a 10 personas</span><span>En vivo</span></div>
+        <div class="price muted" aria-label="Precio a cotizar">
+          <span class="mono">Sesiones desde</span>
+          <div class="p-row"><b class="p-num">A cotizar</b><span class="p-dur">por equipo</span></div>
+          <small class="p-extra">Precio y fechas, muy pronto.</small>
+          <small class="p-note">Consúltame por WhatsApp.</small>
+        </div>
         <span class="pick mono" aria-hidden="true"><i>Consultar ↓</i><em>Elegida ✓</em></span>
       </label>
     </div>
@@ -786,10 +794,10 @@ img,video{max-width:100%}
     <div class="mflow" id="mflow" inert><div class="mflow-in">
 
     <ol class="steps" aria-label="Cómo funciona">
-      <li><span class="mono">01</span><b>Diagnóstico gratis</b><p id="step1">Conversamos sobre tu proyecto, tu nivel y lo que quieres lograr.</p></li>
-      <li><span class="mono">02</span><b>Tiempo a medida</b><p>Calculo cuántas horas y sesiones hacen falta. Ni más ni menos.</p></li>
-      <li><span class="mono">03</span><b>Sesiones personalizadas</b><p>Una o más sesiones dirigidas a lo que necesitas, paso a paso.</p></li>
-      <li><span class="mono">04</span><b>100% en vivo</b><p>No es teoría: producimos juntos en vivo, con las herramientas reales.</p></li>
+      <li><span class="mono">01</span><b>Diagnóstico gratis</b><p id="step1">Me cuentas qué quieres lograr y vemos tu nivel y tu proyecto.</p></li>
+      <li><span class="mono">02</span><b>Sesión intensiva</b><p>2 horas directo al punto. Si hace falta más tiempo, seguimos.</p></li>
+      <li><span class="mono">03</span><b>Producimos en vivo</b><p>Preguntas, práctica real y pautas claras, con las herramientas reales.</p></li>
+      <li><span class="mono">04</span><b>Te llevas todo</b><p>La sesión grabada y los procesos para seguir produciendo solo.</p></li>
     </ol>
 
     <form class="mentor" id="bookForm" novalidate>
@@ -812,7 +820,7 @@ img,video{max-width:100%}
       </fieldset>
       <div class="offer static evalcard">
         <h4 id="evalTitle">Primero, el diagnóstico</h4><span class="mono">Gratis</span>
-        <p id="evalText">Me escribes, vemos tu proyecto y tu nivel, y te digo cuántas sesiones necesitas. Sin costo y sin compromiso.</p>
+        <p id="evalText">Me escribes, vemos tu proyecto y tu nivel, y calculamos el tiempo que necesitas. Sin costo y sin compromiso.</p>
       </div>
 
       <div class="booker" id="agenda">
@@ -1577,8 +1585,8 @@ lb.addEventListener("close", () => { $("#lbScreen").innerHTML = ""; });
   const daysEl = $("#days"), slotsEl = $("#slots"), form = $("#bookForm");
   const mflow = $("#mflow");
   const COPY = {
-    individual:{ step1:"Conversamos sobre tu proyecto, tu nivel y lo que quieres lograr.", evalT:"Primero, el diagnóstico",
-      evalP:"Me escribes, vemos tu proyecto y tu nivel, y te digo cuántas sesiones necesitas. Sin costo y sin compromiso.",
+    individual:{ step1:"Me cuentas qué quieres lograr y vemos tu nivel y tu proyecto.", evalT:"Primero, el diagnóstico",
+      evalP:"Me escribes, vemos tu proyecto y tu nivel, y calculamos el tiempo que necesitas. Sin costo y sin compromiso.",
       msg:"¿Qué quieres resolver?", ph:"Cuéntame en dos líneas tu proyecto o tu duda" },
     grupal:{ step1:"Me reúno con el responsable del equipo para entender qué necesitan producir.", evalT:"Pre-reserva para 2027",
       evalP:"Me escribe quien coordina al equipo. Definimos objetivos, herramientas y una fecha tentativa desde marzo de 2027, y te paso la propuesta para la sesión presencial.",
