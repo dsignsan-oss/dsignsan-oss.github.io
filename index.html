@@ -1386,13 +1386,16 @@ const COUNTRY = {
   CR:{ n:"Costa Rica", f:"linear-gradient(#002b7f 16.6%,#fff 0 33.3%,#ce1126 0 66.6%,#fff 0 83.3%,#002b7f 0)" },
   CO:{ n:"Colombia", f:"linear-gradient(#fcd116 50%,#003893 0 75%,#ce1126 0)" },
   US:{ n:"Estados Unidos", f:"linear-gradient(#3c3b6e,#3c3b6e) 0 0/42% 54% no-repeat,repeating-linear-gradient(#b22234 0 7.7%,#fff 0 15.4%)" },
-  IT:{ n:"Italia", f:"linear-gradient(90deg,#009246 33.3%,#fff 0 66.6%,#ce2b37 0)" }
+  IT:{ n:"Italia", f:"linear-gradient(90deg,#009246 33.3%,#fff 0 66.6%,#ce2b37 0)" },
+  ES:{ n:"España", f:"linear-gradient(#aa151b 25%,#f1bf00 0 75%,#aa151b 0)" },
+  FR:{ n:"Francia", f:"linear-gradient(90deg,#002395 33.3%,#fff 0 66.6%,#ed2939 0)" },
+  GB:{ n:"Reino Unido", f:"linear-gradient(#c8102e,#c8102e) center/100% 18% no-repeat,linear-gradient(90deg,#c8102e,#c8102e) center/18% 100% no-repeat,linear-gradient(#fff,#fff) center/100% 32% no-repeat,linear-gradient(90deg,#fff,#fff) center/32% 100% no-repeat,linear-gradient(45deg,transparent 43%,#c8102e 43% 49%,#fff 49% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#fff 43% 51%,#c8102e 51% 57%,transparent 57%),#012169" }
 };
 const flagHTML = c => COUNTRY[c] ? `<span class="ctry" title="${COUNTRY[c].n}"><i style="background:${COUNTRY[c].f}"></i>${c}</span>` : "";
 
 /* ---------- Banderas de países (franja de trayectoria) ---------- */
 (function(){
-  const order = ["BO","CL","PE","GT","CR","CO","US","IT"];
+  const order = ["BO","CL","PE","GT","CR","CO","US","ES","GB","FR","IT"];
   $("#flagsRow").innerHTML = order.filter(c => COUNTRY[c]).map(c => `<span class="gflag" title="${COUNTRY[c].n}" role="img" aria-label="${COUNTRY[c].n}"><i style="background:${COUNTRY[c].f}"></i></span>`).join("");
 })();
 
