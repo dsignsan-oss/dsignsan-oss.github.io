@@ -358,6 +358,17 @@ dialog#lb::backdrop{background:#05050acc;backdrop-filter:blur(10px);-webkit-back
 .mode h3{margin:0;font-family:var(--f-display);font-weight:600;font-size:clamp(26px,2.6vw,38px);letter-spacing:-.045em;line-height:1}
 .mode h3 .goth{font-weight:700}
 .mode p{margin:0;color:#c3c0d0;font-size:15px;max-width:52ch}
+.price{display:grid;gap:4px;margin-top:4px;padding-top:14px;border-top:1px solid var(--line)}
+.price .p-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price .p-num{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,3vw,42px);letter-spacing:-.04em;line-height:1;background:var(--iri);-webkit-background-clip:text;background-clip:text;color:transparent}
+.price .p-dur{color:var(--bone);font-size:15px;font-weight:600}
+.price .p-extra{color:#c3c0d0;font-size:13px}
+.price .p-note{color:#c3c0d0;font-size:13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.curswitch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.curswitch button{all:unset;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 9px;color:#8d8a9c}
+.curswitch button[aria-pressed="true"]{background:var(--bone);color:#0b0a10}
+.curswitch button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+html:not([data-cur="usd"]) .cur-usd,html[data-cur="usd"] .cur-bob{display:none}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--bone)}
 .steps{list-style:none;margin:0 0 clamp(28px,4vw,48px);padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
@@ -753,6 +764,12 @@ img,video{max-width:100%}
         <h3>Individual <span class="goth iri">1:1</span></h3>
         <p>Evalúo qué necesitas, calculo el tiempo que hace falta y armo una o más sesiones personalizadas, dirigidas solo a lo que tú necesitas. Paso a paso, con desarrollo 100% en vivo.</p>
         <div class="tags"><span>100% online</span><span>1 persona</span><span>En vivo</span></div>
+        <div class="price">
+          <span class="mono">Sesiones desde</span>
+          <div class="p-row"><b class="p-num"><span class="cur-bob">Bs 400</span><span class="cur-usd">USD 35</span></b><span class="p-dur">2 horas mínimo</span></div>
+          <small class="p-extra">¿Se extiende? Seguimos sin problema: <span class="cur-bob">Bs 200</span><span class="cur-usd">USD 20</span> por hora extra.</small>
+          <small class="p-note">Diagnóstico gratis · <span class="curswitch" role="group" aria-label="Moneda"><button type="button" data-cur="bob">Bs</button><button type="button" data-cur="usd">USD</button></span></small>
+        </div>
         <span class="pick mono" aria-hidden="true"><i>Elegir ↓</i><em>Elegida ✓</em></span>
       </label>
       <label class="mode"><input type="radio" name="mode" id="mode-grupal" value="grupal">
@@ -769,7 +786,7 @@ img,video{max-width:100%}
     <div class="mflow" id="mflow" inert><div class="mflow-in">
 
     <ol class="steps" aria-label="Cómo funciona">
-      <li><span class="mono">01</span><b>Evaluación</b><p id="step1">Conversamos sobre tu proyecto, tu nivel y lo que quieres lograr.</p></li>
+      <li><span class="mono">01</span><b>Diagnóstico gratis</b><p id="step1">Conversamos sobre tu proyecto, tu nivel y lo que quieres lograr.</p></li>
       <li><span class="mono">02</span><b>Tiempo a medida</b><p>Calculo cuántas horas y sesiones hacen falta. Ni más ni menos.</p></li>
       <li><span class="mono">03</span><b>Sesiones personalizadas</b><p>Una o más sesiones dirigidas a lo que necesitas, paso a paso.</p></li>
       <li><span class="mono">04</span><b>100% en vivo</b><p>No es teoría: producimos juntos en vivo, con las herramientas reales.</p></li>
@@ -787,17 +804,15 @@ img,video{max-width:100%}
           <label class="chip"><input type="checkbox" name="area" id="area-0" value="Producción en general">Producción en general</label>
           <label class="chip"><input type="checkbox" name="area" id="area-1" value="Imagen">Imagen</label>
           <label class="chip"><input type="checkbox" name="area" id="area-2" value="Video">Video</label>
-          <label class="chip"><input type="checkbox" name="area" id="area-3" value="Audio">Audio</label>
+          <label class="chip"><input type="checkbox" name="area" id="area-3" value="Audio y música">Audio y música</label>
           <label class="chip"><input type="checkbox" name="area" id="area-4" value="Voces">Voces</label>
-          <label class="chip"><input type="checkbox" name="area" id="area-5" value="Edición de video">Edición de video</label>
-          <label class="chip"><input type="checkbox" name="area" id="area-6" value="Animación">Animación</label>
-          <label class="chip"><input type="checkbox" name="area" id="area-7" value="Textos">Textos</label>
+          <label class="chip"><input type="checkbox" name="area" id="area-5" value="Animación y VFX">Animación y VFX</label>
         </div>
         <p class="mono" style="margin:4px 0 0">Puedes elegir más de una</p>
       </fieldset>
       <div class="offer static evalcard">
-        <h4 id="evalTitle">Primero, la evaluación</h4><span class="mono">Sin costo</span>
-        <p id="evalText">Me escribes, conversamos sobre tu proyecto y tu nivel, calculo el tiempo de la mentoría y te paso la propuesta.</p>
+        <h4 id="evalTitle">Primero, el diagnóstico</h4><span class="mono">Gratis</span>
+        <p id="evalText">Me escribes, vemos tu proyecto y tu nivel, y te digo cuántas sesiones necesitas. Sin costo y sin compromiso.</p>
       </div>
 
       <div class="booker" id="agenda">
@@ -1562,8 +1577,8 @@ lb.addEventListener("close", () => { $("#lbScreen").innerHTML = ""; });
   const daysEl = $("#days"), slotsEl = $("#slots"), form = $("#bookForm");
   const mflow = $("#mflow");
   const COPY = {
-    individual:{ step1:"Conversamos sobre tu proyecto, tu nivel y lo que quieres lograr.", evalT:"Primero, la evaluación",
-      evalP:"Me escribes, conversamos sobre tu proyecto y tu nivel, calculo el tiempo de la mentoría y te paso la propuesta.",
+    individual:{ step1:"Conversamos sobre tu proyecto, tu nivel y lo que quieres lograr.", evalT:"Primero, el diagnóstico",
+      evalP:"Me escribes, vemos tu proyecto y tu nivel, y te digo cuántas sesiones necesitas. Sin costo y sin compromiso.",
       msg:"¿Qué quieres resolver?", ph:"Cuéntame en dos líneas tu proyecto o tu duda" },
     grupal:{ step1:"Me reúno con el responsable del equipo para entender qué necesitan producir.", evalT:"Pre-reserva para 2027",
       evalP:"Me escribe quien coordina al equipo. Definimos objetivos, herramientas y una fecha tentativa desde marzo de 2027, y te paso la propuesta para la sesión presencial.",
@@ -1738,6 +1753,22 @@ if (location.hostname === "maurosanjines.com" || location.hostname === "www.maur
   cf.setAttribute("data-cf-beacon", '{"token": "e6e24f295dbd48918d9110cac68d6752"}');
   document.body.appendChild(cf);
 }
+
+/* ---------- Moneda según ubicación: Bolivia → Bs, resto → USD ---------- */
+(function(){
+  const root = document.documentElement;
+  const set = c => { root.dataset.cur = c; document.querySelectorAll(".curswitch button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cur === c)); };
+  let cur = null; try { cur = localStorage.getItem("cur"); } catch(e){}
+  if (cur !== "bob" && cur !== "usd") {
+    let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch(e){}
+    const langs = (navigator.languages || [navigator.language || ""]).join(",");
+    cur = (tz === "America/La_Paz" || /-BO\b/i.test(langs)) ? "bob" : "usd";
+  }
+  set(cur);
+  document.querySelectorAll(".curswitch button").forEach(b => b.addEventListener("click", e => {
+    e.preventDefault(); e.stopPropagation(); set(b.dataset.cur); try { localStorage.setItem("cur", b.dataset.cur); } catch(e){}
+  }));
+})();
 </script>
 </body>
 </html>
