@@ -87,6 +87,9 @@ background:linear-gradient(90deg,var(--mag),var(--pink) 45%,var(--orng));box-sha
 .redeem input:focus-visible{outline:2px solid var(--pink);outline-offset:1px}
 .err{margin:0;color:#ff7a9f;font-size:14px}
 .done p{margin:0}
+.meet{display:grid;gap:4px;padding:14px;border-radius:12px;background:#0a090d;border:1px solid var(--line);font-size:14px;color:var(--mute)}
+.meet a{color:var(--ink);font-weight:800;font-size:16px;word-break:break-all}
+.meet small{font-size:13px}
 .ghost{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;border:1px solid #ffffff33;color:var(--ink);font-weight:700;text-decoration:none}
 .wa{display:block;color:var(--mute);text-decoration:underline;text-underline-offset:3px;min-height:28px}
 button.cta{border:0;width:100%;cursor:pointer;font-family:var(--sans)}
@@ -161,6 +164,7 @@ button.cta:disabled{opacity:.6}
       <div class="done" id="done" hidden>
         <p class="rt">¡Listo, <span id="dName"></span>! 🎉</p>
         <p>Reservaste el <b id="dDate"></b>. Te escribo a <b id="dMail"></b> para confirmar la hora.</p>
+        <p class="meet" id="meetBox" hidden>Tu sala de videollamada ya está lista:<a id="meet" href="#" target="_blank" rel="noopener"></a><small>Es el mismo link aunque cambiemos el día.</small></p>
         <a class="ghost" id="gcal" href="#" target="_blank" rel="noopener">Agregar a mi calendario</a>
       </div>
       <p class="code">Tu código: <b id="code">REGALO-MARIANA</b></p>
@@ -173,6 +177,7 @@ button.cta:disabled{opacity:.6}
 <script>
 {
 const WA='59165070611';
+const MEET={'REGALO-MARIANA':'https://meet.google.com/hzv-omtr-bdb','REGALO-JUAN-CARLOS':'https://meet.google.com/wwj-ozxr-eke'};
 const $=id=>document.getElementById(id);
 const q=new URLSearchParams(location.search);
 const st={name:(q.get('para')||'').trim(),note:q.get('msg')||$('note').textContent,until:q.get('hasta')||'31 ene 2027',val:q.has('valor')?q.get('valor'):'Mi tiempo, para ti'};
@@ -193,7 +198,7 @@ const LAST=new Date(2027,0,31);
 {const t=new Date();t.setDate(t.getDate()+1);$('rDate').min=iso(t);$('rDate').max=iso(LAST);}
 const nice=d=>d.toLocaleDateString('es-BO',{weekday:'long',day:'numeric',month:'long'});
 const gcal=(d,guest)=>{const e=new Date(d);e.setDate(e.getDate()+1);
-  const p=new URLSearchParams({action:'TEMPLATE',text:`Mentoría 1:1 con Mauro Sanjinés${guest?' · '+(st.name||'regalo'):''}`,dates:`${ymd(d)}/${ymd(e)}`,details:`Regalo ${st.code}. La hora la confirmamos por WhatsApp o correo.`});
+  const p=new URLSearchParams({action:'TEMPLATE',text:`Mentoría 1:1 con Mauro Sanjinés${guest?' · '+(st.name||'regalo'):''}`,dates:`${ymd(d)}/${ymd(e)}`,details:`Regalo ${st.code}. La hora la confirmamos por WhatsApp o correo.${MEET[st.code]?' Videollamada: '+MEET[st.code]:''}`});
   if(guest)p.set('add',guest);return 'https://calendar.google.com/calendar/render?'+p;};
 $('cta').addEventListener('click',()=>{$('cta').hidden=true;$('redeem').hidden=false;$('rEmail').focus();});
 $('redeem').addEventListener('submit',e=>{
@@ -205,11 +210,11 @@ $('redeem').addEventListener('submit',e=>{
   const t0=new Date();t0.setHours(0,0,0,0);
   if(d<=t0||d>LAST){err.textContent='Elige un día a partir de mañana y hasta el 31 de enero.';err.hidden=false;return;}
   err.hidden=true;const b=$('rSend');b.disabled=true;b.textContent='Enviando…';
-  const ok=()=>{$('redeem').hidden=true;$('done').hidden=false;$('dName').textContent=st.name||'todo';$('dDate').textContent=nice(d);$('dMail').textContent=mail;$('gcal').href=gcal(d);sparks($('done'));};
+  const ok=()=>{$('redeem').hidden=true;$('done').hidden=false;$('dName').textContent=st.name||'todo';$('dDate').textContent=nice(d);$('dMail').textContent=mail;$('gcal').href=gcal(d);const mu=MEET[st.code];$('meetBox').hidden=!mu;if(mu){$('meet').href=mu;$('meet').textContent=mu.replace('https://','');}sparks($('done'));};
   if(!/maurosanjines\.com$/.test(location.hostname)){setTimeout(ok,600);return;}
   fetch('https://formsubmit.co/ajax/mentorias@maurosanjines.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
     body:JSON.stringify({_subject:`🎁 Regalo canjeado: ${st.name||'alguien'} · ${nice(d)}`,_replyto:mail,_template:'table',_captcha:'false',
-      Nombre:st.name||'—',Email:mail,'Día elegido':nice(d),'Código':st.code,'Crear evento con invitación':gcal(d,mail)})})
+      Nombre:st.name||'—',Email:mail,'Día elegido':nice(d),'Código':st.code,'Crear evento con invitación':gcal(d,mail),'Meet':MEET[st.code]||'—'})})
   .then(r=>r.json()).then(r=>{if(!(r&&(r.success===true||r.success==='true')))throw 0;ok();})
   .catch(()=>{err.innerHTML='';err.append('No se pudo enviar. Escríbeme por WhatsApp y lo agendamos.');err.hidden=false;})
   .finally(()=>{b.disabled=false;b.textContent='Confirmar mi día';});
