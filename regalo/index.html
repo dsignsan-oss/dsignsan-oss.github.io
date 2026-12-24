@@ -1,0 +1,147 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Tienes un regalo 🎁</title>
+<meta name="description" content="Alguien te regaló algo especial. Ábrelo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tienes un regalo 🎁">
+<meta property="og:description" content="Mauro Sanjinés te envió algo. Ábrelo.">
+<meta property="og:image" content="https://maurosanjines.com/regalo/og-regalo.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&family=Grenze+Gotisch:wght@500..800&display=swap">
+<style>
+:root{color-scheme:dark;--void:#07070a;--panel:#111018;--line:#2a2833;--bone:#eceaf3;--mute:#8d8a9c;--mint:#7cf7e4;--peri:#8fa8ff;--orchid:#f59cff;--gold:#ffd28a;
+--iri:linear-gradient(100deg,var(--mint),var(--peri) 25%,var(--orchid) 50%,var(--gold) 75%,var(--mint));
+--goth:"Grenze Gotisch",Georgia,serif;--sans:"Manrope",-apple-system,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--void);color:var(--bone);font:16px/1.55 var(--sans);overflow-x:clip;
+background-image:radial-gradient(60% 45% at 50% 30%,#1a1630 0%,transparent 70%),radial-gradient(40% 30% at 80% 90%,#0f2a2a 0%,transparent 70%)}
+main{min-height:100%;display:grid;place-items:center;padding-block:40px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.stage{width:min(100%,420px);display:grid;gap:22px;justify-items:center;text-align:center}
+.iri{background:var(--iri);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.kick{font-size:14px;color:var(--mute);letter-spacing:.02em}
+h1{font:600 clamp(34px,9vw,46px)/1.05 var(--goth);margin:0}
+
+/* sobre */
+.env{position:relative;width:100%;aspect-ratio:1.45;border:0;padding:0;cursor:pointer;background:none;perspective:900px}
+.env:focus-visible{outline:2px solid var(--mint);outline-offset:6px;border-radius:18px}
+.body{position:absolute;inset:0;border-radius:16px;background:linear-gradient(160deg,#1a1824,#0d0c12);border:1px solid var(--line);box-shadow:0 30px 60px -20px #000,0 0 0 1px #ffffff08 inset}
+.flap{position:absolute;inset:0 0 auto;height:58%;transform-origin:top;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,#24212f,#15131c);border-radius:16px 16px 0 0;transition:transform .7s cubic-bezier(.6,0,.2,1);z-index:2}
+.seal{position:absolute;left:50%;top:58%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--iri);background-size:200%;display:grid;place-items:center;z-index:3;box-shadow:0 8px 24px -6px #f59cff88;transition:opacity .3s,transform .4s;font:700 26px var(--goth);color:#0b0a10}
+.to{position:absolute;left:0;right:0;bottom:12%;font-size:15px;color:var(--mute);z-index:1}
+.to b{display:block;color:var(--bone);font:600 26px/1.1 var(--goth);margin-top:4px}
+.open .flap{transform:rotateX(180deg)}
+.open .seal{opacity:0;transform:scale(.6)}
+.hint{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:no-preference){.seal{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.08)}}}
+
+/* tarjeta */
+.card{width:100%;border-radius:20px;padding:1.5px;background:var(--iri);background-size:200%;box-shadow:0 30px 80px -30px #8fa8ff66}
+.in{border-radius:19px;background:linear-gradient(170deg,#141220 0%,#0b0a10 60%);padding:28px 24px 24px;display:grid;gap:18px;text-align:left}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:var(--mute)}
+.top span:last-child{color:var(--bone)}
+.title{font:600 clamp(40px,11vw,54px)/1 var(--goth);margin:0}
+.what{font-size:20px;font-weight:700;line-height:1.25;margin:0}
+.what small{display:block;font-size:15px;font-weight:400;color:var(--mute);margin-top:6px}
+.note{font-size:16px;line-height:1.55;color:#d6d3e2;border-left:2px solid var(--orchid);padding-left:14px;margin:0;font-style:italic}
+.note cite{display:block;font-style:normal;color:var(--mute);font-size:14px;margin-top:8px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:12px;overflow:hidden}
+.facts div{background:#0e0d14;padding:12px 14px}
+.facts dt{font-size:13px;color:var(--mute)}
+.facts dd{margin:2px 0 0;font-weight:700;font-size:16px}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:999px;background:var(--iri);background-size:200%;color:#0b0a10;font-weight:800;font-size:16px;text-decoration:none;transition:background-position .6s}
+.cta:hover{background-position:100% 0}
+.cta:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
+.fine{font-size:13px;color:var(--mute);text-align:center;margin:0}
+.reveal{opacity:0;transform:translateY(24px) scale(.97);transition:opacity .7s .35s,transform .8s .35s cubic-bezier(.2,.8,.2,1)}
+.shown .reveal{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal,.flap,.seal{transition:none}}
+
+/* chispas */
+.spark{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:9}
+
+/* panel de prueba */
+.test{width:min(100%,420px);margin-top:8px;border:1px dashed var(--line);border-radius:14px;padding:16px;display:grid;gap:10px;text-align:left}
+.test summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:28px}
+.test label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.test input,.test textarea{font:16px var(--sans);color:var(--bone);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.test textarea{min-height:84px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--bone);font:600 15px var(--sans);cursor:pointer}
+</style>
+
+</head><body><main>
+  <div class="stage" id="stage">
+    <div id="closed" style="display:grid;gap:22px;justify-items:center">
+      <p class="kick">Mauro Sanjinés te envió algo</p>
+      <h1 class="iri" id="h">Tienes un regalo</h1>
+      <button class="env" id="env" aria-label="Abrir el regalo">
+        <span class="body"></span>
+        <span class="flap"></span>
+        <span class="seal">M</span>
+        <span class="to">Para<b id="toName">Mariana</b></span>
+      </button>
+      <p class="hint">Toca el sobre para abrirlo</p>
+    </div>
+
+    <article class="card reveal" id="card" hidden>
+      <div class="in">
+        <div class="top"><span>Tarjeta de regalo</span><span id="code">REGALO-MAURO</span></div>
+        <p class="title iri">Para ti, <span id="cName">Mariana</span></p>
+        <p class="what">Una mentoría 1:1 de producción con IA<small>2 horas en vivo, online, a tu ritmo. Producimos juntos y te llevas la sesión grabada.</small></p>
+        <p class="note" id="note">Este año no quise regalarte una cosa, quise regalarte tiempo. Dos horas para crear juntos lo que tengas en mente, sin apuros.<cite>— Mauro</cite></p>
+        <dl class="facts">
+          <div><dt>Vale por</dt><dd id="val">Mi tiempo, para ti</dd></div>
+          <div><dt>Válida hasta</dt><dd id="until">31 mar 2027</dd></div>
+        </dl>
+        <a class="cta" id="cta" href="#" target="_blank" rel="noopener">Canjear mi regalo por WhatsApp</a>
+        <p class="fine">Me escribes, elegimos día y hora, y empezamos con un diagnóstico de lo que quieres hacer.</p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<script>
+{
+const WA='59165070611';
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search);
+const st={name:(q.get('para')||'').trim(),note:q.get('msg')||'Este año no quise regalarte una cosa, quise regalarte tiempo. Dos horas para crear juntos lo que tengas en mente, sin apuros.',until:q.get('hasta')||'31 mar 2027',val:q.has('valor')?q.get('valor'):'Mi tiempo, para ti'};
+
+function slug(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toUpperCase().slice(0,18)}
+function render(){
+  $('toName').textContent=st.name||'ti';$('cName').textContent=st.name;$('cName').previousSibling.textContent=st.name?'Para ti, ':'Para ti';
+  const code='REGALO-'+(slug(st.name)||'MS');$('code').textContent=code;
+  $('note').firstChild.textContent=st.note;
+  $('until').textContent=st.until;
+  const v=st.val.trim();$('val').textContent=v;$('val').parentElement.hidden=!v;
+  $('until').parentElement.style.gridColumn=v?'':'1 / -1';
+  const t=`¡Hola Mauro! ${st.name?'Soy '+st.name+' y ':''}quiero canjear mi regalo 🎁 (código ${code}). ¿Cuándo podemos agendar la mentoría?`;
+  $('cta').href=`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+}
+function sparks(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const r=$('env').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.58;
+  const cols=['#7cf7e4','#8fa8ff','#f59cff','#ffd28a'];
+  for(let i=0;i<46;i++){
+    const s=document.createElement('i');s.className='spark';s.style.background=cols[i%4];
+    s.style.left=cx+'px';s.style.top=cy+'px';document.body.appendChild(s);
+    const a=Math.random()*Math.PI*2,d=90+Math.random()*180;
+    s.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-80}px) rotate(${Math.random()*540}deg)`,opacity:0}],{duration:1100+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove();
+  }
+}
+function open(){
+  $('env').classList.add('open');sparks();
+  setTimeout(()=>{$('closed').style.display='none';$('card').hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>$('stage').classList.add('shown')));},650);
+}
+function close(){
+  $('stage').classList.remove('shown');$('card').hidden=true;$('env').classList.remove('open');$('closed').style.display='grid';
+}
+$('env').addEventListener('click',open);
+render();
+}
+</script>
+</body></html>
