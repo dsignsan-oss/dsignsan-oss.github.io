@@ -23,7 +23,7 @@ main{min-height:100%;display:grid;place-items:center;padding-block:36px;padding-
 
 /* ---------- tarjeta cerrada (estilo gift card) ---------- */
 .gc{position:relative;width:100%;aspect-ratio:1.58;border:0;padding:0;border-radius:22px;background:#0b0a0e;overflow:hidden;cursor:pointer;color:var(--ink);text-align:left;font-family:var(--sans);
-box-shadow:0 40px 80px -30px #ff3e9d55,0 0 0 1px #ffffff10 inset;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+box-shadow:inset 0 1px 0 #ffffff38,inset 0 -2px 3px #00000099,inset 1px 0 0 #ffffff12,inset -1px 0 0 #ffffff0a,0 1px 0 #2a2733,0 3px 0 #17151d,0 5px 0 #0e0d12,0 40px 80px -30px #ff3e9d55;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
 .gc:focus-visible{outline:2px solid var(--sky);outline-offset:5px}
 .wave{position:absolute;inset:auto -20% -38% -20%;height:95%;filter:blur(18px);
 background:radial-gradient(55% 60% at 30% 70%,var(--pink) 0 40%,transparent 70%),radial-gradient(50% 55% at 75% 60%,var(--orng) 0 35%,transparent 70%),radial-gradient(70% 60% at 55% 35%,var(--blue) 0 35%,transparent 75%),radial-gradient(60% 50% at 15% 30%,var(--mag) 0 30%,transparent 70%)}
@@ -45,6 +45,9 @@ background:radial-gradient(55% 60% at 30% 70%,var(--pink) 0 40%,transparent 70%)
 .gc.go{animation:none;transform:scale(.6) rotate(-8deg);opacity:0;transition:transform .5s ease-in,opacity .4s .1s}
 
 .float{width:100%;perspective:1000px}
+.gc::after,.mini::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(170deg,#ffffff1c 0%,#ffffff05 30%,transparent 55%,#00000014 100%)}
+.big{filter:drop-shadow(0 2px 1px #00000088) drop-shadow(0 6px 12px #0006)}
+.mark{box-shadow:inset 0 -2px 0 #0000002a,0 2px 4px #0008}
 .gc{transform-style:preserve-3d;will-change:transform}
 /* ---------- regalo abierto ---------- */
 .open{width:100%;display:grid;gap:20px;justify-items:center}
@@ -53,7 +56,7 @@ background:radial-gradient(55% 60% at 30% 70%,var(--pink) 0 40%,transparent 70%)
 background:conic-gradient(from 0deg,var(--pink),var(--orng),var(--blue),var(--mag),var(--pink))}
 .box{position:absolute;left:50%;bottom:0;width:170px;margin-left:-85px;overflow:visible}
 .lid{transform-box:fill-box;transform-origin:100% 100%}
-.mini{position:absolute;left:50%;top:44%;width:190px;aspect-ratio:1.58;margin-left:-95px;border-radius:14px;background:#0b0a0e;overflow:hidden;box-shadow:0 20px 40px -10px #000,0 0 0 1px #ffffff18 inset;opacity:0}
+.mini{position:absolute;left:50%;top:44%;width:190px;aspect-ratio:1.58;margin-left:-95px;border-radius:14px;background:#0b0a0e;overflow:hidden;box-shadow:inset 0 1px 0 #ffffff38,inset 0 -2px 3px #00000099,0 2px 0 #1d1b24,0 4px 0 #0e0d12,0 20px 40px -10px #000;opacity:0}
 .mini .wave{filter:blur(10px)}
 .mini b{position:absolute;left:9%;top:10%;font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:1}
 .mini small{position:absolute;left:9%;bottom:10%;font-size:12px;font-weight:700}
