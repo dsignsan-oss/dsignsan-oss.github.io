@@ -38,14 +38,17 @@ background:radial-gradient(55% 60% at 30% 70%,var(--pink) 0 40%,transparent 70%)
 @media (prefers-reduced-motion:no-preference){
  .sheen{animation:sheen 3.2s 1s ease-in-out infinite}@keyframes sheen{0%{transform:translateX(-100%)}45%,100%{transform:translateX(100%)}}
  .wave{animation:drift 9s ease-in-out infinite alternate}@keyframes drift{to{transform:translate(6%,-4%) scale(1.06)}}
- .gc:hover{transform:rotate(-1.5deg) scale(1.02)}
+ .gc{animation:float3d 7s ease-in-out infinite}
+ @keyframes float3d{0%,100%{transform:translateY(0) rotateX(7deg) rotateY(-9deg) rotateZ(-.6deg)}50%{transform:translateY(-10px) rotateX(-4deg) rotateY(9deg) rotateZ(.6deg)}}
  .tap{animation:tap 1.6s ease-in-out infinite}@keyframes tap{50%{transform:translateY(-4px)}}
 }
-.gc.go{transform:scale(.6) rotate(-8deg);opacity:0;transition:transform .5s ease-in,opacity .4s .1s}
+.gc.go{animation:none;transform:scale(.6) rotate(-8deg);opacity:0;transition:transform .5s ease-in,opacity .4s .1s}
 
+.float{width:100%;perspective:1000px}
+.gc{transform-style:preserve-3d;will-change:transform}
 /* ---------- regalo abierto ---------- */
 .open{width:100%;display:grid;gap:20px;justify-items:center}
-.hero{position:relative;width:100%;height:290px}
+.hero{position:relative;width:100%;height:290px;perspective:800px}
 .glow{position:absolute;left:50%;top:58%;width:320px;height:320px;margin:-160px;border-radius:50%;filter:blur(40px);opacity:.55;
 background:conic-gradient(from 0deg,var(--pink),var(--orng),var(--blue),var(--mag),var(--pink))}
 .box{position:absolute;left:50%;bottom:0;width:170px;margin-left:-85px;overflow:visible}
@@ -58,7 +61,7 @@ background:conic-gradient(from 0deg,var(--pink),var(--orng),var(--blue),var(--ma
 .spark{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:9}
 .shown .lid{transform:translate(78px,30px) rotate(38deg);transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
 .shown .mini{opacity:1;top:4%;transform:rotate(-6deg);transition:top .9s .35s cubic-bezier(.25,1.4,.5,1),opacity .3s .35s,transform .9s .35s}
-@media (prefers-reduced-motion:no-preference){.shown .mini{animation:bob 3.4s 1.4s ease-in-out infinite}@keyframes bob{50%{transform:rotate(-3deg) translateY(-8px)}}}
+@media (prefers-reduced-motion:no-preference){.shown .mini{animation:bob 3.4s 1.4s ease-in-out infinite}@keyframes bob{0%,100%{transform:rotate(-6deg) rotateX(8deg) rotateY(-12deg)}50%{transform:rotate(-3deg) translateY(-10px) rotateX(-4deg) rotateY(12deg)}}}
 
 .sheet{width:100%;text-align:left;display:grid;gap:18px;opacity:0;transform:translateY(60px);transition:opacity .6s .9s,transform .8s .9s cubic-bezier(.2,.9,.2,1)}
 .shown .sheet{opacity:1;transform:none}
@@ -109,13 +112,13 @@ button.cta:disabled{opacity:.6}
 
   <div id="closed" style="display:grid;gap:20px;justify-items:center;width:100%">
     <p class="kick"><b>Mauro Sanjinés</b> te envió algo</p>
-    <button class="gc" id="gc" aria-label="Abrir el regalo">
+    <div class="float"><button class="gc" id="gc" aria-label="Abrir el regalo">
       <span class="wave"></span>
       <span class="big"><span>Para</span><span id="toName">Mariana</span></span>
       <span class="mark">MSL</span>
       <span class="tag">GiftCard</span>
       <span class="sheen"></span>
-    </button>
+    </button></div>
     <p class="hint tap">Toca la tarjeta para abrirla</p>
   </div>
 
